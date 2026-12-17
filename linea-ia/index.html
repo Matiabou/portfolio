@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Línea IA</title>
+<meta name="claude:search" content="Línea IA es un hub en español que ordena el mundo de la inteligencia artificial como un mapa de subte: qué IA usar para cada tarea, rutas de producción paso a paso y noticias diarias. Cada categoría es una línea de color con íconos, y los detalles se despliegan al tocar. Se parece a un mapa de metro combinado con un diario de tecnología.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0b0d12,#f2f4f7);--mut:light-dark(#5b6270,#9aa3b2);--soft:light-dark(#f3f4f6,#161b23);--card:light-dark(#fff,#1b212b);--rule:light-dark(#e3e5ea,#2a303b);--night:#0b0d12;
+--t:#0a5cff;--c:#e6261f;--i:#ffb400;--v:#e6007e;--a:#00a3ad;--m:#ff6a13;--d3:#00a05a;--r:#8a5a2b;--u:#5b6270;--g:#6a3df0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.015em}
+h3{font-size:20px}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--t);outline-offset:2px;border-radius:8px}
+svg.lucide{width:1.1em;height:1.1em;stroke-width:2.2;flex:none}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+
+/* nav */
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;flex:none}
+.logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:15px}
+nav .links{display:flex;gap:4px;margin-left:auto}
+nav .links a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px;white-space:nowrap;flex:none}
+nav .links a:hover{background:var(--soft)}
+@media(max-width:640px){nav .wrap{gap:8px}nav .links a{padding:10px 8px;font-size:15px}.logo span{display:none}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:var(--soft);padding:6px 12px 6px 10px;border-radius:999px;margin-bottom:18px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mut);margin-top:16px;max-width:34em}
+.board{margin-top:26px;background:var(--night);color:#fff;border-radius:16px;padding:6px 18px}
+.board div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #2a2f39;font-size:15px}
+.board div:last-child{border:0}
+.board span{color:#aab2c0}
+.board b{color:#ffb400;font-weight:700;text-align:right}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.map{width:100%;height:auto;display:block}
+.map text{font:700 13px Figtree,sans-serif;fill:var(--ink)}
+.map .ln{font-weight:800;font-size:14px}
+.map .st{fill:var(--bg);stroke-width:4}
+.map .hub{fill:var(--bg);stroke:var(--ink);stroke-width:4}
+
+/* tools */
+#herramientas{background:var(--soft)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.head p{color:var(--mut);margin-top:10px;max-width:36em}
+.find{position:relative;width:min(100%,340px)}
+.find input{width:100%;height:48px;border-radius:999px;border:2px solid var(--rule);background:var(--card);padding:0 18px 0 44px;font:inherit;font-size:16px;color:var(--ink)}
+.find input:focus{border-color:var(--ink);outline:none}
+.find svg{position:absolute;left:16px;top:15px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.cat{background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 0 var(--rule)}
+.cat header{display:flex;align-items:center;gap:12px}
+.badge{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#fff;flex:none;font-size:20px}
+.cat header small{display:block;color:var(--mut);font-size:14px;font-weight:500}
+.cat header strong{font-size:17px;line-height:1.2}
+.pick{border-radius:14px;padding:14px;border:2px solid var(--k)}
+.pick .lbl{font-size:13px;font-weight:700;color:var(--k);display:flex;align-items:center;gap:6px}
+.pick h3{margin:4px 0 4px;font-size:22px}
+.pick p{font-size:15px;color:var(--mut)}
+.new{display:inline-flex;align-items:center;gap:4px;background:var(--c);color:#fff;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--soft)}
+details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:700;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details summary svg{transition:transform .2s}
+details[open] summary svg{transform:rotate(180deg)}
+.more{margin-top:auto;border-top:1px solid var(--rule)}
+.more ul{margin:4px 0 12px;padding:0;list-style:none;display:grid;gap:12px}
+.more li b{display:block}
+.more li span{color:var(--mut);font-size:15px}
+.warn{font-size:15px;background:var(--soft);padding:10px 12px;border-radius:10px;margin-bottom:12px}
+.empty{color:var(--mut);padding:24px 0}
+
+/* routes */
+#rutas{background:var(--night);color:#fff}
+#rutas .head p{color:#aab2c0}
+.tabs{display:flex;gap:8px;padding-bottom:4px;margin-bottom:26px}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid #2f3541;background:transparent;font-weight:700;color:#fff}
+.tab[aria-selected=true]{background:#fff;color:var(--night);border-color:#fff}
+.line{display:flex;scroll-snap-type:x mandatory;padding:8px 4px 18px}
+.stn{flex:1 0 150px;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:none;border:0;padding:0 6px;color:#fff}
+.stn::before{content:"";position:absolute;top:28px;left:-50%;right:50%;height:10px;background:var(--k0);z-index:0}
+.stn:first-child::before{display:none}
+.stn .ring{position:relative;z-index:1;width:66px;height:66px;border-radius:50%;background:var(--night);border:6px solid var(--k);display:grid;place-items:center;font-size:24px;transition:transform .15s}
+.stn[aria-selected=true] .ring{background:var(--k);transform:scale(1.08)}
+.stn .num{font-size:13px;color:#aab2c0;font-weight:600}
+.stn b{font-size:16px;line-height:1.2}
+.stn em{font-style:normal;font-size:14px;color:var(--k);font-weight:700}
+.panel{margin-top:10px;background:#161a22;border-radius:18px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;border-left:0}
+@media(max-width:760px){.panel{grid-template-columns:minmax(0,1fr)}}
+.panel h3{font-size:clamp(24px,3vw,32px);margin:6px 0 10px}
+.panel .tool{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;padding:6px 14px;border-radius:999px;color:#0b0d12}
+.panel p{color:#cfd5df}
+.panel dl{margin:0;display:grid;gap:14px}
+.panel dt{font-weight:700;color:#fff;display:flex;gap:8px;align-items:center}
+.panel dd{margin:4px 0 0;color:#cfd5df}
+.total{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:22px;color:#aab2c0;font-size:15px}
+.total b{color:#fff}
+
+/* news */
+.changes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:40px}
+.chg{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--soft)}
+.chg .badge{width:36px;height:36px;font-size:17px}
+.chg b{display:block;line-height:1.25}
+.chg span{font-size:14px;color:var(--mut)}
+.filters{display:flex;gap:8px;margin-bottom:24px;padding-bottom:4px}
+.f{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--rule);background:var(--bg);font-weight:700}
+.f[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:22px 0;border-top:3px solid var(--ink)}
+@media(max-width:700px){.day{grid-template-columns:minmax(0,1fr);gap:10px}}
+.day>h3{font-size:18px}
+.day>h3 small{display:block;color:var(--mut);font-weight:600;font-size:14px;margin-top:4px}
+.items{display:grid;gap:12px}
+.item{border-radius:14px;background:var(--soft);padding:4px 16px}
+.item summary{min-height:0;padding:12px 0;align-items:flex-start;gap:12px}
+.item .ic{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;color:#fff;flex:none;font-size:18px}
+.item .tx{flex:1}
+.item .tg{font-size:13px;font-weight:700;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}
+.item .tg .hot{color:var(--c)}
+.item h4{margin:2px 0 2px;font-size:17px;line-height:1.3}
+.item .why{font-size:15px;color:var(--mut);font-weight:500}
+.item .body{padding:0 0 16px 50px;font-size:15px}
+@media(max-width:500px){.item .body{padding-left:0}}
+.item .body a{font-weight:700}
+.note{font-size:14px;color:var(--mut);margin-top:22px}
+
+footer{background:var(--night);color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer p{color:#aab2c0;margin-top:10px}
+.contact{display:grid;gap:10px}
+.contact a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;border-radius:12px;background:#161a22;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.contact a:hover{background:#202634}
+.lines{display:flex;gap:6px;margin-top:18px}
+.lines i{display:block;height:8px;flex:1;border-radius:4px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><b>L</b><span>Línea IA</span></a>
+    <div class="links scroll">
+      <a href="#herramientas">Qué IA usar</a>
+      <a href="#rutas">Rutas</a>
+      <a href="#noticias">Noticias</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="live"><span class="dot"></span><span id="liveTxt">Edición del miércoles 16 de diciembre de 2026</span></div>
+      <h1>La IA cambia cada semana. Este es el mapa.</h1>
+      <p class="lead">Qué herramienta usar para cada cosa, cómo encadenarlas en un proyecto real y qué pasó hoy. Ordenado por líneas de color, como el subte.</p>
+      <div class="board" aria-label="Estado de esta edición">
+        <div><span>Última actualización</span><b>16 dic 2026 · 20:30 (ARG)</b></div>
+        <div><span>Cambios en el mapa esta semana</span><b id="nChg">0</b></div>
+        <div><span>Noticias revisadas (7 al 16 dic)</span><b id="nNews">0</b></div>
+      </div>
+      <div class="cta">
+        <a class="btn p" href="#herramientas"><i data-lucide="compass"></i>Qué IA usar</a>
+        <a class="btn" href="#noticias"><i data-lucide="newspaper"></i>Noticias de hoy</a>
+      </div>
+    </div>
+    <svg class="map" viewBox="0 0 640 400" role="img" aria-label="Mapa de líneas: texto, código, imagen, video, 3D y música, con sus herramientas principales, conectadas en una estación central llamada tu proyecto">
+      <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 200H600" stroke="var(--t)"/>
+        <path d="M320 40V360" stroke="var(--c)"/>
+        <path d="M40 60H160L300 200" stroke="var(--i)"/>
+        <path d="M600 60H480L340 200" stroke="var(--v)"/>
+        <path d="M40 340H160L300 200" stroke="var(--d3)"/>
+        <path d="M600 340H480L340 200" stroke="var(--m)"/>
+      </g>
+      <g class="st">
+        <circle cx="90" cy="60" r="8" stroke="var(--i)"/><circle cx="230" cy="130" r="8" stroke="var(--i)"/>
+        <circle cx="550" cy="60" r="8" stroke="var(--v)"/><circle cx="410" cy="130" r="8" stroke="var(--v)"/>
+        <circle cx="90" cy="340" r="8" stroke="var(--d3)"/><circle cx="230" cy="270" r="8" stroke="var(--d3)"/>
+        <circle cx="550" cy="340" r="8" stroke="var(--m)"/><circle cx="410" cy="270" r="8" stroke="var(--m)"/>
+        <circle cx="100" cy="200" r="8" stroke="var(--t)"/><circle cx="200" cy="200" r="8" stroke="var(--t)"/><circle cx="470" cy="200" r="8" stroke="var(--t)"/>
+        <circle cx="320" cy="100" r="8" stroke="var(--c)"/><circle cx="320" cy="300" r="8" stroke="var(--c)"/>
+      </g>
+      <rect class="hub" x="266" y="180" width="108" height="40" rx="20"/>
+      <text x="320" y="205" text-anchor="middle" style="font-weight:800">Tu proyecto</text>
+      <text class="ln" x="40" y="40" style="fill:var(--i)">Imagen</text>
+      <text x="90" y="86" text-anchor="middle">Nano Banana 3</text>
+      <text x="218" y="126" text-anchor="end">Midjourney V9</text>
+      <text class="ln" x="600" y="40" text-anchor="end" style="fill:var(--v)">Video</text>
+      <text x="550" y="86" text-anchor="middle">Veo 3.1</text>
+      <text x="422" y="126">Kling 4.0</text>
+      <text class="ln" x="40" y="372" style="fill:var(--d3)">3D</text>
+      <text x="90" y="324" text-anchor="middle">Meshy</text>
+      <text x="218" y="284" text-anchor="end">Tripo</text>
+      <text class="ln" x="600" y="372" text-anchor="end" style="fill:var(--m)">Música</text>
+      <text x="550" y="324" text-anchor="middle">Suno v6</text>
+      <text x="422" y="284">Lyria 4</text>
+      <text class="ln" x="40" y="184" style="fill:var(--t)">Texto</text>
+      <text x="100" y="228" text-anchor="middle">Opus 5.5</text>
+      <text x="200" y="228" text-anchor="middle">GPT-6.3</text>
+      <text x="470" y="228" text-anchor="middle">Gemini 4</text>
+      <text class="ln" x="332" y="48" style="fill:var(--c)">Código</text>
+      <text x="334" y="104">Claude Code</text>
+      <text x="334" y="304">Codex</text>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="herramientas">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Qué IA usar para cada cosa</h2>
+        <p>Una recomendación principal por línea y sus alternativas. Tocá “Ver detalle” para saber por qué.</p>
+      </div>
+      <label class="find"><i data-lucide="search"></i><input id="q" type="search" placeholder="Buscar: logo, voz, juego…" aria-label="Buscar herramienta o tarea"></label>
+    </div>
+    <div class="grid" id="cats"></div>
+  </div>
+</section>
+
+<section class="band" id="rutas">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Rutas de producción</h2>
+        <p>Proyectos reales, estación por estación. Cada color es la línea de la herramienta que usás en ese paso.</p>
+      </div>
+    </div>
+    <div class="tabs scroll" role="tablist" id="tabs"></div>
+    <div class="line scroll" role="tablist" id="line"></div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+    <div class="total" id="total"></div>
+  </div>
+</section>
+
+<section class="band" id="noticias">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Qué cambió en el mapa</h2>
+        <p>Movimientos de esta semana en las recomendaciones de arriba.</p>
+      </div>
+    </div>
+    <div class="changes" id="changes"></div>
+
+    <div class="head">
+      <div>
+        <h2>Noticias</h2>
+        <p>Lo importante de cada día, con una línea de “qué significa para vos”. El detalle y la fuente, al tocar.</p>
+      </div>
+    </div>
+    <div class="filters scroll" id="filters"></div>
+    <div id="days"></div>
+    <p class="note">Resumen editorial a partir de las fuentes enlazadas en cada noticia. Versiones y fechas verificadas al 16 de diciembre de 2026.</p>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><b>L</b>Línea IA</a>
+      <p>Un proyecto de portfolio de Matías Aboudara: investigación, diseño y desarrollo hechos con IA. Si necesitás algo así, o algo completamente distinto, escribime.</p>
+      <div class="lines"><i style="background:var(--t)"></i><i style="background:var(--c)"></i><i style="background:var(--i)"></i><i style="background:var(--v)"></i><i style="background:var(--a)"></i><i style="background:var(--m)"></i><i style="background:var(--d3)"></i><i style="background:var(--g)"></i></div>
+    </div>
+    <div class="contact">
+      <a href="mailto:matiasaboudara@gmail.com"><i data-lucide="mail"></i>matiasaboudara@gmail.com</a>
+      <a href="https://www.linkedin.com/in/mat%C3%ADas-aboudara/" target="_blank" rel="noopener"><i data-lucide="linkedin"></i>LinkedIn · Matías Aboudara</a>
+      <a href="https://wa.me/5491136918797" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>WhatsApp · +54 9 11 3691 8797</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+const EDITION = '2026-12-16';
+
+const CATS = [
+ {id:'t',n:'Texto y razonamiento',q:'Escribir, analizar, pensar',c:'--t',i:'message-square',
+  top:{n:'GPT-6.3 Astra',by:'OpenAI · ChatGPT',w:'El nuevo modelo insignia: más de un millón de tokens de contexto y un modo que trabaja hasta 24 h en un problema.',nw:'11 dic'},
+  alts:[{n:'Claude Opus 5.5',by:'Anthropic',w:'Textos largos, análisis fino y documentos complejos.'},{n:'Gemini 4',by:'Google',w:'Muy fuerte en imagen, audio y video, y conectado a Gmail, Drive y Docs.'}],
+  tip:'Para trabajo diario los tres sirven. Elegí por ecosistema: el que ya pagás o el que se integra con tus herramientas.'},
+ {id:'c',n:'Programación',q:'Apps, webs, scripts, bugs',c:'--c',i:'code-xml',
+  top:{n:'Claude Code',by:'Anthropic · Sonnet 5.5 / Opus 5.5',w:'Agente que trabaja en tu proyecto desde la terminal o la web. Ahora también por voz (beta).',nw:'16 dic'},
+  alts:[{n:'Codex',by:'OpenAI · GPT-6.3 Astra',w:'Ideal si ya pagás ChatGPT; tareas en la nube y control desde el celular.'},{n:'Cursor',by:'Editor',w:'Para ver y corregir al agente línea por línea dentro del editor.'},{n:'GitHub Copilot',by:'GitHub',w:'Más de 30 modelos; ya suma GPT-6.3 Astra. El mejor precio para equipos.'},{n:'Antigravity',by:'Google · Gemini',w:'Si construís sobre Google Cloud, Android o Firebase.'}],
+  tip:'Sonnet 5.5 para el día a día; Opus 5.5 para migraciones grandes o arquitectura.'},
+ {id:'i',n:'Imagen',q:'Ilustración, foto, edición',c:'--i',i:'image',
+  top:{n:'Nano Banana 3',by:'Google · Gemini',w:'Edita un solo objeto, separa en capas, genera fondos transparentes y copia tu estilo.',nw:'8 dic'},
+  alts:[{n:'Midjourney V9',by:'Midjourney',w:'La mejor estética artística y cinematográfica. Nueva versión por defecto.'},{n:'GPT Image 2.6',by:'OpenAI',w:'Muy preciso con texto dentro de la imagen.'},{n:'Ideogram 4.6',by:'Ideogram',w:'Pósters y tipografía; su versión Dev es abierta y corre en una GPU de 24 GB.'}],
+  tip:'Nano Banana 3 sale nativo en 1K y 2K; el 4K y 8K son reescalados.'},
+ {id:'v',n:'Video',q:'Clips, publicidad, trailers',c:'--v',i:'clapperboard',
+  top:{n:'Veo 3.1',by:'Google',w:'La mejor calidad general, con audio nativo sincronizado.'},
+  alts:[{n:'Kling 4.0',by:'Kuaishou',w:'Mejor precio: clips de hasta 30 s en 4K con sonido estéreo.'},{n:'Runway Gen-4.5',by:'Runway',w:'Máximo control creativo para posproducción.'},{n:'Google Flow',by:'Google',w:'La opción gratis: 50 créditos por día.'}],
+  tip:'Sora 2 ya no está: OpenAI retiró su API el 24 de septiembre de 2026.'},
+ {id:'a',n:'Voz y audio',q:'Locución, doblaje, transcribir',c:'--a',i:'mic',
+  top:{n:'ElevenLabs',by:'Eleven v3',w:'Voces realistas, clonación y doblaje a otros idiomas.'},
+  alts:[{n:'Gemini Transcribe 1',by:'Google',w:'Transcripción más barata y con menos errores; versión Live para tiempo real.'},{n:'Cohere Transcribe 2',by:'Cohere',w:'Modelo abierto para transcribir en tus propios servidores.'},{n:'Descript',by:'Descript',w:'Editás el audio editando el texto. Ideal para podcasts.'}],
+  tip:'Para clonar una voz, usá solo la tuya o la de alguien que te dio permiso.'},
+ {id:'m',n:'Música',q:'Canciones, jingles, bandas sonoras',c:'--m',i:'music',
+  top:{n:'Suno v6',by:'Suno',w:'Canciones completas con voz; edición por partes y mashups.'},
+  alts:[{n:'Lyria 4',by:'Google',w:'Crea música desde tus grabaciones y edita secciones o instrumentos. Temas de hasta 5 min.',nw:'16 dic'},{n:'ElevenLabs Music',by:'ElevenLabs',w:'Música y efectos de sonido en la misma plataforma que la voz.'},{n:'Udio',by:'Udio',w:'Separación de pistas e instrumentales en 48 kHz.'}],
+  tip:'Suno v6 se entrenó con catálogos licenciados de Warner, BMG y Believe.'},
+ {id:'d3',n:'3D',q:'Modelos, personajes, mundos',c:'--d3',i:'box',
+  top:{n:'Meshy',by:'Texto o imagen a 3D',w:'Modelos con textura listos para juegos y prototipos.'},
+  alts:[{n:'Tripo',by:'Tripo AI',w:'Topología limpia y rigging automático para animar personajes.'},{n:'Rodin',by:'Hyper3D',w:'Máximo detalle para productos y piezas de alta calidad.'},{n:'Hunyuan3D',by:'Tencent',w:'Abierto: lo corrés en tu propia máquina.'},{n:'Genie 4',by:'Google',w:'Genera mundos interactivos enteros, no solo objetos.'}],
+  tip:'Para impresión 3D revisá siempre la malla: los modelos generados pueden tener agujeros.'},
+ {id:'r',n:'Investigación',q:'Buscar, resumir, estudiar',c:'--r',i:'search',
+  top:{n:'Perplexity',by:'Pro Search · Deep Research',w:'Respuestas con fuentes en vivo de la web.'},
+  alts:[{n:'NotebookLM',by:'Google',w:'Sintetiza tus propios documentos y arma resúmenes en audio.'},{n:'Deep Research',by:'ChatGPT · Claude · Gemini',w:'Informes largos sin salir del chat que ya usás.'}],
+  tip:'Abrí siempre las fuentes de los datos clave: la IA puede citar mal.'},
+ {id:'u',n:'Diseño y webs',q:'Interfaces, landings, prototipos',c:'--u',i:'pen-tool',
+  top:{n:'Claude Design',by:'Anthropic',w:'Layouts, prototipos y presentaciones a partir de una descripción.'},
+  alts:[{n:'Google Stitch',by:'Google Labs',w:'Pantallas de apps; 550 generaciones gratis por mes.'},{n:'Figma AI',by:'Figma',w:'Para equipos de producto que ya diseñan en Figma.'},{n:'Lovable',by:'Lovable',w:'Apps completas sin programar, con buen diseño.'}],
+  tip:'Diseñá primero, después pasale el diseño a un agente de código.'},
+ {id:'g',n:'Agentes y automatización',q:'Que la IA haga tareas sola',c:'--g',i:'bot',
+  top:{n:'Gemini Agent',by:'Google',w:'Hace tareas dentro de la conversación y ahora deja elegir modelo, incluso Claude.',nw:'9 dic'},
+  alts:[{n:'Skydive',by:'OpenAI',w:'Controlás la Mac hablando. ChatGPT Plus en adelante.',nw:'14 dic'},{n:'Hermes Agent 1.0',by:'Nous Research',w:'Agente abierto (MIT) que mejora con el uso.'},{n:'Zapier',by:'Zapier',w:'Conecta tus apps con pasos de IA, sin código.'}],
+  tip:'Dale a cada agente solo los permisos que necesita y aprobá a mano las acciones sensibles.'}
+];
+
+const CHANGES = [
+ {c:'--i',i:'image',t:'Nano Banana 3 pasa al primer puesto en Imagen',s:'8 dic · antes: Nano Banana 2.1'},
+ {c:'--i',i:'image',t:'Midjourney V9 entra como alternativa',s:'9 dic · reemplaza a V7'},
+ {c:'--t',i:'message-square',t:'GPT-6.3 Astra, nuevo número uno en Texto',s:'11 dic · mismo precio que 6.2'},
+ {c:'--m',i:'music',t:'Lyria 4 se suma a Música',s:'16 dic · edita por secciones'},
+ {c:'--g',i:'bot',t:'Skydive y Gemini en Mac entran en Agentes',s:'14 y 16 dic · control por voz y uso del escritorio'},
+ {c:'--c',i:'code-xml',t:'Claude Code ahora acepta voz',s:'16 dic · beta en web y desktop'}
+];
+
+const TAGS = {Modelo:['--t','cpu'],Herramienta:['--i','wrench'],Agentes:['--g','bot'],Negocio:['--m','briefcase'],Regulación:['--r','scale'],Seguridad:['--c','shield']};
+const S = {neuron:['The Neuron · 16 dic','https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-16-2026/'],
+ weekly:['AI Weekly · 16 dic','https://aiweekly.co/ai-news-today/edition/2026-12-16'],
+ bfw:['Build Fast with AI · semana del 13 dic','https://www.buildfastwithai.com/blogs/ai-news-this-week-december-13-2026'],
+ gab:['GenAI Brief · semana 50','https://www.genaibrief.com/ai-news/weekly/2026-w50/']};
+
+const NEWS = [
+ {d:'2026-12-16',g:'Modelo',h:1,t:'Google lanza Lyria 4 para crear y editar música',y:'Podés subir tus grabaciones y pedir cambios en una sección o un instrumento.',x:'Genera temas de hasta cinco minutos con un esquema por secciones. Disponible en Flow Music, AI Studio, la API de Gemini y la app de Gemini.',s:['neuron','weekly']},
+ {d:'2026-12-16',g:'Herramienta',h:0,t:'Claude Code suma conversaciones por voz',y:'Programar describiendo la tarea en voz alta, sin teclear.',x:'Beta para los planes Pro, Max, Ultra y Team, en sesiones web y de escritorio.',s:['neuron']},
+ {d:'2026-12-16',g:'Agentes',h:1,t:'Gemini ya puede usar tu Mac, gratis',y:'El uso del escritorio deja de ser exclusivo de los planes pagos.',x:'Para cuentas personales en Estados Unidos, India, Japón y Corea del Sur. Pide permisos por app y aprobación para acciones sensibles.',s:['neuron','weekly']},
+ {d:'2026-12-16',g:'Modelo',h:0,t:'Llegan los modelos “de decisión” para agentes',y:'Modelos chicos y rápidos que eligen el próximo paso de un agente.',x:'NVIDIA Nemotron 3.5 Decision es abierto, de 8B parámetros, y puntúa la confianza de cada opción. Google Gemini Decision 2 clasifica y enruta texto, imagen, audio y video a USD 0,10 por millón de tokens de entrada.',s:['neuron']},
+ {d:'2026-12-16',g:'Modelo',h:0,t:'ChatGPT retira la línea GPT-5.2',y:'Si usabas esas variantes, ahora pasan a GPT-5.5.',x:'Las variantes de GPT-5.2 se retiran de ChatGPT y migran a GPT-5.5.',s:['weekly']},
+ {d:'2026-12-16',g:'Seguridad',h:0,t:'Anthropic, OpenAI y Meta desarman una red de reclutamiento engañosa',y:'Las grandes empresas de IA empiezan a coordinar contra el uso malicioso.',x:'La red, con base en Moscú, usaba software asistido por IA y cuentas en redes para captar postulantes. Anthropic bloqueó al menos 12 cuentas.',s:['neuron','weekly']},
+ {d:'2026-12-16',g:'Negocio',h:0,t:'Anthropic publica su Economic Index de diciembre',y:'Primeras señales medibles de la IA en la productividad.',x:'Según el informe, las industrias más expuestas a la IA en EE.UU. aceleraron su productividad más que el resto, aunque aclara que la IA no explica toda la diferencia.',s:['neuron','weekly']},
+ {d:'2026-12-14',g:'Agentes',h:1,t:'OpenAI presenta Skydive: manejá la Mac con la voz',y:'Un agente que hace clics por vos mientras le hablás.',x:'Disponible desde ChatGPT Plus. El modo más rápido está reservado al plan Pro.',s:['weekly','neuron']},
+ {d:'2026-12-12',g:'Herramienta',h:0,t:'GPT-6.3 Astra llega a GitHub Copilot',y:'El modelo nuevo ya se puede elegir para programar dentro de Copilot.',x:'GitHub anunció disponibilidad general un día después del lanzamiento.',s:['gab']},
+ {d:'2026-12-11',g:'Modelo',h:1,t:'OpenAI lanza GPT-6.3 Astra, su nuevo modelo insignia',y:'Más contexto y tareas largas al mismo precio.',x:'Contexto de 1.050.000 tokens, un modo persistente que trabaja hasta 24 horas en un mismo problema y comprensión de video y audio. Precio en la API igual a GPT-6.2 Astra: USD 8 de entrada y 40 de salida por millón de tokens.',s:['bfw','gab']},
+ {d:'2026-12-11',g:'Regulación',h:0,t:'California y la Casa Blanca mueven fichas en seguridad',y:'Se viene más regulación para la IA en 2027.',x:'California firmó la Orden Ejecutiva N-16-26 para preparar la aplicación de proyectos de ley de seguridad en IA. La Casa Blanca firmó el memo NSPM-19 de ciberseguridad para agencias federales.',s:['bfw']},
+ {d:'2026-12-10',g:'Herramienta',h:0,t:'Claude Duet abre para todos, sin lista de espera',y:'Disponible en más de 150 países para los planes pagos.',x:'Sale de research preview para usuarios Pro, Max, Ultra y Team.',s:['bfw','gab']},
+ {d:'2026-12-10',g:'Modelo',h:0,t:'Transcripción más barata: Gemini Transcribe y Cohere Transcribe 2',y:'Pasar audio a texto cuesta menos y se equivoca menos.',x:'Google lanzó Gemini Transcribe 1 y Transcribe Live 1. Cohere liberó Transcribe 2 (2B) y Transcribe 2 Nano (450M) con pesos abiertos el 7 de diciembre.',s:['bfw','gab']},
+ {d:'2026-12-10',g:'Negocio',h:0,t:'TIME elige a Dario Amodei como Persona del Año',y:'El CEO de Anthropic, reconocido por el año de la IA.',x:'Es el octavo líder empresarial en recibir el título en solitario.',s:['bfw']},
+ {d:'2026-12-09',g:'Modelo',h:1,t:'Midjourney V9 pasa a ser el modelo por defecto',y:'Mejor texto en imágenes y vista previa en vivo.',x:'Suma previsualización en vivo, reescalado a 4K, modo “thinking” y mejor tipografía. Solo en la web y Discord.',s:['bfw']},
+ {d:'2026-12-09',g:'Agentes',h:0,t:'Gemini Agent deja elegir modelo, incluido Claude',y:'Un mismo agente, el modelo que prefieras.',x:'Google también presentó Gemini minis, pequeños agentes de ayuda.',s:['bfw']},
+ {d:'2026-12-09',g:'Modelo',h:0,t:'Ideogram 4.6 Dev, con pesos abiertos',y:'Un buen generador de imágenes que corre en tu propia GPU.',x:'9,3B parámetros. Sus versiones fp8 y nf4 entran en una GPU de 24 GB.',s:['bfw']},
+ {d:'2026-12-08',g:'Modelo',h:1,t:'Google presenta Nano Banana 3',y:'Editar imágenes por objetos y capas, como en Photoshop.',x:'Edita un solo objeto, separa la imagen en capas, genera fondos transparentes e imita tu estilo. Salida nativa en 1K y 2K. También llega a la Búsqueda de Google.',s:['bfw','gab']},
+ {d:'2026-12-08',g:'Agentes',h:0,t:'Hermes Agent 1.0, agente abierto que se mejora solo',y:'Una alternativa libre para armar tus propios agentes.',x:'Primera versión estable de Nous Research, con licencia MIT.',s:['bfw']},
+ {d:'2026-12-08',g:'Modelo',h:0,t:'Meta lanza Muse Ember 1.1, un modelo de agente barato',y:'Agentes a precio muy bajo.',x:'USD 0,07 por millón de tokens de entrada y 0,35 de salida.',s:['bfw','gab']},
+ {d:'2026-12-07',g:'Herramienta',h:0,t:'Codex Capture graba demos para tus pull requests',y:'Capturas y videos del cambio, generados solos.',x:'Plugin opcional para GitHub y GitLab.',s:['bfw']},
+ {d:'2026-12-07',g:'Regulación',h:0,t:'The New York Times demanda a los creadores de Grok',y:'Sigue la pelea por los derechos de autor en el entrenamiento.',x:'La demanda contra SpaceX Super Intelligence (ex xAI) alega que Grok se entrenó con sus artículos sin permiso.',s:['bfw']}
+];
+
+const ROUTES = [
+ {id:'juego',n:'Crear un videojuego',i:'gamepad-2',steps:[
+  {n:'Idea y diseño',k:'t',i:'lightbulb',tool:'Claude Opus 5.5',alt:'GPT-6.3 Astra',w:'Armá el documento de diseño: mecánicas, niveles, progresión y alcance realista.',tip:'Pedile que recorte el alcance a algo que puedas terminar en 4 semanas.'},
+  {n:'Arte conceptual',k:'i',i:'image',tool:'Midjourney V9',alt:'Nano Banana 3',w:'Definí estilo, personajes y escenarios antes de modelar nada.',tip:'Con Nano Banana 3 mantenés el mismo estilo en todas las piezas.'},
+  {n:'Modelos 3D',k:'d3',i:'box',tool:'Meshy',alt:'Tripo',w:'Pasá el arte conceptual a modelos con textura.',tip:'Generá en baja cantidad de polígonos si el juego es para web o móvil.'},
+  {n:'Animación',k:'d3',i:'person-standing',tool:'Tripo',alt:'Rodin',w:'Rigging automático para que los personajes caminen, salten y ataquen.',tip:'Revisá manos y articulaciones: es donde más falla.'},
+  {n:'Programación',k:'c',i:'code-xml',tool:'Claude Code',alt:'Codex',w:'El agente escribe la lógica del juego en Godot, Unity o la web.',tip:'Avanzá por sistemas: movimiento, después enemigos, después interfaz.'},
+  {n:'Música y efectos',k:'m',i:'music',tool:'Suno v6',alt:'ElevenLabs Music',w:'Banda sonora en loop y efectos de sonido.',tip:'Pedí versiones instrumentales para que no compitan con los diálogos.'},
+  {n:'Voces',k:'a',i:'mic',tool:'ElevenLabs',alt:'Descript',w:'Diálogos de los personajes en varios idiomas.',tip:'Una voz fija por personaje, guardada como preset.'},
+  {n:'Trailer',k:'v',i:'clapperboard',tool:'Veo 3.1',alt:'Kling 4.0',w:'Clips cinematográficos para la tienda y redes.',tip:'Mezclá capturas reales del juego con planos generados.'}]},
+ {id:'marca',n:'Lanzar una marca',i:'rocket',steps:[
+  {n:'Nombre y estrategia',k:'t',i:'lightbulb',tool:'GPT-6.3 Astra',alt:'Claude Opus 5.5',w:'Público, tono, propuesta de valor y opciones de nombre.',tip:'Pedí 30 nombres y después filtrá por dominio libre.'},
+  {n:'Investigación',k:'r',i:'search',tool:'Perplexity',alt:'Deep Research',w:'Competencia, precios y tendencias con fuentes.',tip:'Guardá las fuentes: te sirven para el pitch.'},
+  {n:'Logo',k:'i',i:'pen-tool',tool:'Ideogram 4.6',alt:'GPT Image 2.6',w:'Isotipo y logotipo con texto bien escrito.',tip:'Al final, vectorizalo para que escale a cualquier tamaño.'},
+  {n:'Identidad visual',k:'i',i:'palette',tool:'Nano Banana 3',alt:'Midjourney V9',w:'Fotos de producto, piezas y mockups con un mismo estilo.',tip:'Subí tu logo y paleta como referencia de estilo.'},
+  {n:'Sitio web',k:'u',i:'layout-template',tool:'Claude Design',alt:'Lovable',w:'Landing con diseño propio, lista para publicar.',tip:'Pasá el diseño a Claude Code si necesitás algo a medida.'},
+  {n:'Contenido',k:'v',i:'film',tool:'Kling 4.0',alt:'Veo 3.1',w:'Reels y anuncios cortos para el lanzamiento.',tip:'Formato vertical 9:16 y los primeros 2 segundos con gancho.'},
+  {n:'Automatizar',k:'g',i:'workflow',tool:'Zapier',alt:'Gemini Agent',w:'Publicación, respuestas y reportes en piloto automático.',tip:'Empezá con una sola automatización y medí antes de sumar.'}]},
+ {id:'spot',n:'Video publicitario',i:'clapperboard',steps:[
+  {n:'Guion',k:'t',i:'file-text',tool:'GPT-6.3 Astra',alt:'Claude Opus 5.5',w:'Idea, guion de 30 segundos y lista de planos.',tip:'Pedí tres enfoques distintos antes de elegir uno.'},
+  {n:'Storyboard',k:'i',i:'layout-grid',tool:'Nano Banana 3',alt:'Midjourney V9',w:'Un fotograma clave por plano, con los mismos personajes.',tip:'Estos fotogramas después son la imagen inicial del video.'},
+  {n:'Planos',k:'v',i:'video',tool:'Veo 3.1',alt:'Kling 4.0',w:'Cada fotograma se convierte en un clip con movimiento y sonido.',tip:'Generá 3 o 4 tomas por plano y quedate con la mejor.'},
+  {n:'Locución',k:'a',i:'mic',tool:'ElevenLabs',alt:'Descript',w:'Voz en off en el idioma y acento del público.',tip:'Probá la misma frase con dos o tres voces.'},
+  {n:'Música',k:'m',i:'music',tool:'Suno v6',alt:'Lyria 4',w:'Jingle o cama musical a medida.',tip:'Con Lyria 4 ajustás una sección sin rehacer todo.'},
+  {n:'Edición final',k:'v',i:'scissors',tool:'Runway Gen-4.5',alt:'Descript',w:'Montaje, color y retoques plano por plano.',tip:'Exportá versiones de 6, 15 y 30 segundos.'}]},
+ {id:'app',n:'App o SaaS',i:'app-window',steps:[
+  {n:'Especificación',k:'t',i:'clipboard-list',tool:'Claude Opus 5.5',alt:'GPT-6.3 Astra',w:'Funciones, usuarios, datos y prioridades del MVP.',tip:'Pedile que marque qué queda afuera de la primera versión.'},
+  {n:'Diseño de pantallas',k:'u',i:'pen-tool',tool:'Claude Design',alt:'Google Stitch',w:'Prototipo navegable de las pantallas clave.',tip:'Mostralo a 3 usuarios antes de programar.'},
+  {n:'Desarrollo',k:'c',i:'code-xml',tool:'Claude Code',alt:'Codex',w:'Frontend, backend, base de datos y tests.',tip:'Una tarea chica por vez, revisando cada cambio.'},
+  {n:'Revisión',k:'c',i:'git-pull-request',tool:'Codex',alt:'Cursor',w:'Segunda opinión sobre el código y demos automáticas con Codex Capture.',tip:'Usá un modelo distinto al que escribió el código.'},
+  {n:'Soporte con IA',k:'g',i:'bot',tool:'Gemini Agent',alt:'Zapier',w:'Atención de usuarios y tareas repetitivas automatizadas.',tip:'Siempre con una forma de pasar a un humano.'}]},
+ {id:'canal',n:'Podcast o canal',i:'podcast',steps:[
+  {n:'Investigación',k:'r',i:'search',tool:'NotebookLM',alt:'Perplexity',w:'Cargá tus fuentes y sacá los puntos clave del episodio.',tip:'Sus resúmenes en audio sirven de borrador.'},
+  {n:'Guion',k:'t',i:'file-text',tool:'Claude Opus 5.5',alt:'GPT-6.3 Astra',w:'Estructura, ganchos y preguntas.',tip:'Pedile que lo escriba para leerse en voz alta.'},
+  {n:'Grabación',k:'a',i:'mic',tool:'Descript',alt:'ElevenLabs',w:'Grabás y editás el audio editando el texto.',tip:'Borrá muletillas en un clic.'},
+  {n:'Música',k:'m',i:'music',tool:'Suno v6',alt:'Lyria 4',w:'Intro y cortina propias.',tip:'Una identidad sonora fija ayuda a que te reconozcan.'},
+  {n:'Miniaturas',k:'i',i:'image',tool:'Nano Banana 3',alt:'Ideogram 4.6',w:'Portadas con texto grande y tu cara.',tip:'Probá dos versiones y quedate con la que más clics recibe.'},
+  {n:'Clips cortos',k:'v',i:'smartphone',tool:'Kling 4.0',alt:'Descript',w:'Recortes verticales para Reels, TikTok y Shorts.',tip:'Subtítulos siempre: la mayoría mira sin sonido.'}]}
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons = () => { try { window.lucide && lucide.createIcons(); } catch(e){} };
+const col = k => `var(${k})`;
+
+/* tools */
+const catHTML = c => `<article class="cat" style="--k:${col(c.c)}">
+  <header><span class="badge" style="background:${col(c.c)}"><i data-lucide="${c.i}"></i></span><div><strong>${c.n}</strong><small>${c.q}</small></div></header>
+  <div class="pick"><div class="lbl"><i data-lucide="star"></i>Recomendada${c.top.nw?`<span class="new"><i data-lucide="sparkles"></i>${c.top.nw}</span>`:''}</div><h3>${c.top.n}</h3><p>${c.top.w}</p></div>
+  <div class="chips">${c.alts.map(a=>`<span class="chip">${a.n}</span>`).join('')}</div>
+  <details class="more"><summary>Ver detalle <i data-lucide="chevron-down"></i></summary>
+    <ul><li><b>${c.top.n} · ${c.top.by}</b><span>${c.top.w}</span></li>${c.alts.map(a=>`<li><b>${a.n} · ${a.by}${a.nw?` <span class="new" style="margin-left:4px">${a.nw}</span>`:''}</b><span>${a.w}</span></li>`).join('')}</ul>
+    <p class="warn">${c.tip}</p></details>
+</article>`;
+const drawCats = () => {
+  const q = $('q').value.trim().toLowerCase();
+  const list = CATS.filter(c => !q || JSON.stringify(c).toLowerCase().includes(q));
+  $('cats').innerHTML = list.length ? list.map(catHTML).join('') : '<p class="empty">No encontramos esa tarea. Probá con otra palabra, como “video” o “logo”.</p>';
+  icons();
+};
+$('q').addEventListener('input', drawCats);
+
+/* routes */
+let route = ROUTES[0], step = 0;
+const catOf = k => CATS.find(c => c.id === k);
+const drawTabs = () => {
+  $('tabs').innerHTML = ROUTES.map(r => `<button class="tab" role="tab" aria-selected="${r===route}" data-r="${r.id}"><i data-lucide="${r.i}"></i>${r.n}</button>`).join('');
+};
+const drawLine = () => {
+  $('line').innerHTML = route.steps.map((s,j) => {
+    const k = col(catOf(s.k).c), prev = j ? col(catOf(route.steps[j-1].k).c) : k;
+    return `<button class="stn" role="tab" aria-selected="${j===step}" data-s="${j}" style="--k:${k};--k0:${prev}"><span class="ring"><i data-lucide="${s.i}"></i></span><span class="num">Estación ${j+1}</span><b>${s.n}</b><em>${s.tool}</em></button>`;
+  }).join('');
+  const s = route.steps[step], c = catOf(s.k);
+  $('panel').innerHTML = `<div><span class="num" style="color:#aab2c0;font-weight:600">Estación ${step+1} de ${route.steps.length} · Línea ${c.n}</span><h3>${s.n}</h3><span class="tool" style="background:${col(c.c)}"><i data-lucide="${c.i}"></i>${s.tool}</span><p style="margin-top:14px">${s.w}</p></div>
+  <dl><div><dt><i data-lucide="lightbulb"></i>Consejo</dt><dd>${s.tip}</dd></div><div><dt><i data-lucide="repeat"></i>Alternativa</dt><dd>${s.alt}</dd></div><div><dt><i data-lucide="arrow-right"></i>Después</dt><dd>${route.steps[step+1] ? route.steps[step+1].n + ' con ' + route.steps[step+1].tool : 'Fin de la ruta. ¡A publicar!'}</dd></div></dl>`;
+  const lines = new Set(route.steps.map(s => s.k));
+  $('total').innerHTML = `<span><b>${route.steps.length}</b> estaciones</span><span><b>${lines.size}</b> líneas distintas</span><span><b>${new Set(route.steps.map(s=>s.tool)).size}</b> herramientas</span>`;
+  icons();
+};
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if(!b) return; route = ROUTES.find(r => r.id === b.dataset.r); step = 0; drawTabs(); drawLine(); });
+$('line').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if(!b) return; step = +b.dataset.s; drawLine(); $('line').querySelector(`[data-s="${step}"]`).focus(); });
+$('line').addEventListener('keydown', e => {
+  const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if(!d) return;
+  e.preventDefault(); step = Math.max(0, Math.min(route.steps.length-1, step+d)); drawLine();
+  const b = $('line').querySelector(`[data-s="${step}"]`); b.focus(); b.scrollIntoView({block:'nearest',inline:'nearest'});
+});
+
+/* changes */
+$('changes').innerHTML = CHANGES.map(c => `<div class="chg"><span class="badge" style="background:${col(c.c)}"><i data-lucide="${c.i}"></i></span><div><b>${c.t}</b><span>${c.s}</span></div></div>`).join('');
+
+/* news */
+const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const today = new Date(); const tk = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+const dayName = s => pd(s).toLocaleDateString('es-AR',{weekday:'long'});
+const dayDate = s => pd(s).toLocaleDateString('es-AR',{day:'numeric',month:'long'});
+let tag = 'Todas';
+$('filters').innerHTML = ['Todas',...Object.keys(TAGS)].map(t => `<button class="f" aria-pressed="${t===tag}" data-t="${t}">${t==='Todas'?'<i data-lucide="layers"></i>':`<i data-lucide="${TAGS[t][1]}" style="color:${col(TAGS[t][0])}"></i>`}${t}</button>`).join('');
+const drawNews = () => {
+  const list = NEWS.filter(n => tag === 'Todas' || n.g === tag);
+  const days = [...new Set(list.map(n => n.d))];
+  $('days').innerHTML = days.map(d => {
+    const label = d === tk ? 'Hoy' : dayName(d)[0].toUpperCase() + dayName(d).slice(1);
+    return `<div class="day"><h3>${label}<small>${dayDate(d)}${d===EDITION?' · última edición':''}</small></h3><div class="items">${list.filter(n=>n.d===d).map(n => {
+      const [c,ic] = TAGS[n.g];
+      return `<details class="item"><summary><span class="ic" style="background:${col(c)}"><i data-lucide="${ic}"></i></span><span class="tx"><span class="tg"><span style="color:${col(c)}">${n.g}</span>${n.h?'<span class="hot">Importante</span>':''}</span><h4>${esc(n.t)}</h4><span class="why">${esc(n.y)}</span></span><i data-lucide="chevron-down"></i></summary><div class="body"><p>${esc(n.x)}</p><p style="margin-top:8px">Fuente: ${n.s.map(k => `<a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a>`).join(' · ')}</p></div></details>`;
+    }).join('')}</div></div>`;
+  }).join('');
+  icons();
+};
+$('filters').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if(!b) return; tag = b.dataset.t; $('filters').querySelectorAll('.f').forEach(x => x.setAttribute('aria-pressed', x.dataset.t === tag)); drawNews(); });
+
+$('nChg').textContent = CHANGES.length;
+$('nNews').textContent = NEWS.length;
+if (tk === EDITION) $('liveTxt').textContent = 'Actualizado hoy, miércoles 16 de diciembre';
+
+drawCats(); drawTabs(); drawLine(); drawNews();
+}
+</script>
+</body>
+</html>

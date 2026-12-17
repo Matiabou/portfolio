@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matías Aboudara · Freelance</title>
+<meta name="claude:search" content="Portfolio de un desarrollador freelance que construye sitios web, experiencias 3D interactivas y soluciones backend con ayuda de inteligencia artificial. Página de presentación con servicios, proyectos con demo, forma de trabajo y contacto. Diseño blanco y negro con planos gris hormigón, acento amarillo y una ilustración isométrica de una ventana web, un cubo 3D y una base de datos conectados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111110,#f1f0ec);--soft:light-dark(#55554f,#b5b4ad);
+--con:light-dark(#d8d8d4,#2b2b29);--con2:light-dark(#ececea,#232322);--line:light-dark(#111110,#f1f0ec);
+--y:#ffe600;--yi:#111110;--paper:light-dark(#ffffff,#202020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(32px,4.2vw,48px)}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:2px solid var(--line);font-weight:700;text-decoration:none;background:transparent;color:var(--ink);font-size:16px;cursor:pointer;font-family:inherit}
+.btn.y{background:var(--y);color:var(--yi);border-color:var(--y)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--line)}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--con)}
+nav .in{display:flex;align-items:center;gap:20px;height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{font-weight:800;text-decoration:none;font-size:19px;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{width:26px;height:26px;background:var(--y);display:grid;place-items:center;font-style:normal;color:var(--yi);font-size:14px}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;font-weight:500;color:var(--soft)}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:760px){nav .links{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(28px,4vw,56px)}
+.hero h1 span{display:block;color:var(--soft);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}
+.tags b{font-weight:600;font-size:15px;padding:6px 12px;background:var(--con2);border:1px solid var(--con)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.art{background:var(--con);aspect-ratio:1.12;position:relative;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.float{animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.pulse{animation:pu 2.4s linear infinite;stroke-dasharray:6 10}
+@keyframes pu{to{stroke-dashoffset:-64}}
+@media(prefers-reduced-motion:reduce){.float,.pulse{animation:none}.btn:hover{transform:none}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* strip */
+.strip{background:var(--ink);color:var(--bg)}
+.strip .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.strip strong{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em}
+.strip span{color:light-dark(#b5b4ad,#55554f);font-size:15px}
+.strip .band{padding-block:36px}
+@media(max-width:760px){.strip .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* services */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:40px}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--line)}
+.svc article{padding:28px 24px 30px 0;border-right:1px solid var(--con);padding-left:24px}
+.svc article:first-child{padding-left:0}.svc article:last-child{border-right:0}
+.svc svg{width:52px;height:52px;margin-bottom:22px}
+.svc p{color:var(--soft);margin-top:10px;font-size:16px}
+.svc ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.svc li{font-size:13px;font-weight:600;padding:3px 8px;border:1px solid var(--con)}
+@media(max-width:960px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.svc article:nth-child(2){border-right:0}.svc article:nth-child(3){padding-left:0}.svc article:nth-child(n+3){border-top:1px solid var(--con)}}
+@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}.svc article{padding-left:0!important;border-right:0;border-top:1px solid var(--con)}}
+
+/* projects */
+.proj{background:var(--con2)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--paper);display:flex;flex-direction:column;border:1px solid var(--con)}
+.card .pic{aspect-ratio:16/10;background:var(--c);position:relative;overflow:hidden}
+.card .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.card .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .kind{font-size:14px;font-weight:600;color:var(--soft)}
+.card p{color:var(--soft);font-size:16px}
+.card .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.card .stack span{font-size:13px;font-weight:600;padding:3px 8px;background:var(--con2)}
+.card .go{display:flex;gap:10px;flex-wrap:wrap;padding-top:8px}
+.card .go a{min-height:44px;padding:0 16px;font-size:15px}
+.soon{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;color:var(--soft)}
+.soon i{width:9px;height:9px;border-radius:50%;background:var(--y);box-shadow:0 0 0 3px light-dark(#111110,#111110)}
+details{border-top:1px solid var(--con);padding-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px;display:flex;align-items:center}
+details ul{margin:8px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.steps div{padding:26px 22px 0 0;border-top:6px solid var(--con);position:relative}
+.steps div:first-child{border-top-color:var(--y)}
+.steps b{display:block;font-size:20px;margin-bottom:8px}
+.steps p{color:var(--soft);font-size:16px;padding-right:12px}
+.steps small{display:block;margin-top:12px;font-size:14px;font-weight:600}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* ai band */
+.ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.flow{display:grid;gap:10px}
+.flow div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
+.flow span{font-size:15px;font-weight:600}
+.bar{height:40px;background:var(--con);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink);display:flex;align-items:center;padding-left:12px;color:var(--bg);font-style:normal;font-size:14px;font-weight:600;white-space:nowrap}
+.bar i.y{background:var(--y);color:var(--yi)}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+@media(max-width:860px){.ai{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.flow div{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+/* contact */
+.contact{background:var(--y);color:var(--yi)}
+.contact h2{font-size:clamp(36px,5.4vw,64px);max-width:16ch}
+.contact .lede{color:#3a3a35}
+.ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.ch a{display:flex;flex-direction:column;gap:6px;padding:22px;background:#111110;color:#ffe600;text-decoration:none;min-height:140px;justify-content:space-between}
+.ch a span{font-size:14px;color:#d8d8d4;font-weight:600}
+.ch a b{font-size:clamp(17px,1.7vw,21px);overflow-wrap:anywhere;color:#fff}
+.ch a:hover{background:#000}
+.ch svg{width:28px;height:28px}
+.copy{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.copy .btn{border-color:#111110;color:#111110}
+.copy .btn:hover{box-shadow:4px 4px 0 #111110}
+#cmsg{font-weight:600;font-size:15px}
+@media(max-width:820px){.ch{grid-template-columns:minmax(0,1fr)}.ch a{min-height:0}}
+footer{background:#111110;color:#b5b4ad;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer .band{padding-block:26px}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="logo" href="#inicio"><i>M</i>Matías Aboudara</a>
+  <div class="links"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#proceso">Cómo trabajo</a></div>
+  <a class="btn y" href="#contacto" style="min-height:42px;padding:0 16px">Hablemos</a>
+</div></nav>
+
+<header id="inicio" class="band"><div class="in hero">
+  <div>
+    <h1>Construyo lo que tu proyecto necesite. <span>De la interfaz al servidor.</span></h1>
+    <div class="tags"><b>Sitios y landings</b><b>Apps web</b><b>3D interactivo</b><b>APIs y datos</b><b>Automatización con IA</b></div>
+    <p class="lede">Desarrollador freelance. Combino criterio de diseño y código con IA para entregar productos completos, rápido y bien hechos.</p>
+    <div class="cta" style="margin-top:30px">
+      <a class="btn y" href="#proyectos">Ver proyectos con demo</a>
+      <a class="btn" href="https://wa.me/5491136918797" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="art" aria-label="Ilustración: una ventana web, un cubo 3D y una base de datos conectados entre sí">
+    <svg viewBox="0 0 560 500" role="img" aria-hidden="true">
+      <defs>
+        <linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <!-- grid floor -->
+      <g fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.5">
+        <path d="M0 380 L280 240 L560 380"/><path d="M0 420 L280 280 L560 420" opacity=".6"/>
+        <path d="M0 460 L280 320 L560 460" opacity=".4"/><path d="M60 500 L280 390 L500 500" opacity=".3"/>
+      </g>
+      <!-- connectors -->
+      <path class="pulse" d="M232 300 C 260 340, 330 360, 384 340" fill="none" stroke="#111110" stroke-width="3"/>
+      <path class="pulse" d="M300 150 C 360 120, 420 130, 440 175" fill="none" stroke="#111110" stroke-width="3"/>
+      <path class="pulse" d="M440 300 L 440 240" fill="none" stroke="#111110" stroke-width="3"/>
+
+      <!-- browser window shadow -->
+      <path d="M58 338 L262 338 L300 368 L96 368 Z" fill="#111110" opacity=".16"/>
+      <!-- browser window -->
+      <g>
+        <rect x="40" y="96" width="262" height="236" fill="#ffffff" stroke="#111110" stroke-width="3"/>
+        <rect x="40" y="96" width="262" height="30" fill="#111110"/>
+        <circle cx="58" cy="111" r="5" fill="#ffe600"/><circle cx="74" cy="111" r="5" fill="#d8d8d4"/><circle cx="90" cy="111" r="5" fill="#d8d8d4"/>
+        <rect x="108" y="105" width="150" height="12" fill="#3a3a35"/>
+        <rect x="58" y="144" width="128" height="16" fill="#111110"/>
+        <rect x="58" y="168" width="96" height="16" fill="#111110"/>
+        <rect x="58" y="196" width="110" height="7" fill="#b5b4ad"/>
+        <rect x="58" y="210" width="88" height="7" fill="#b5b4ad"/>
+        <rect x="58" y="232" width="70" height="22" fill="#ffe600" stroke="#111110" stroke-width="2"/>
+        <rect x="202" y="144" width="82" height="110" fill="#d8d8d4"/>
+        <circle cx="243" cy="186" r="22" fill="#111110"/><path d="M202 254 L238 212 L262 236 L284 214 L284 254 Z" fill="#55554f"/>
+        <rect x="58" y="272" width="70" height="44" fill="#ececea"/><rect x="136" y="272" width="70" height="44" fill="#ececea"/><rect x="214" y="272" width="70" height="44" fill="#ececea"/>
+        <text x="171" y="88" font-family="Hanken Grotesk, sans-serif" font-size="15" font-weight="700" fill="#111110" text-anchor="middle">interfaz</text>
+      </g>
+
+      <!-- floating cube -->
+      <ellipse cx="440" cy="232" rx="50" ry="12" fill="#111110" opacity=".16"/>
+      <g class="float">
+        <path d="M440 60 L500 94 L440 128 L380 94 Z" fill="#fff59a" stroke="#111110" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M380 94 L440 128 L440 198 L380 164 Z" fill="#ffe600" stroke="#111110" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M500 94 L440 128 L440 198 L500 164 Z" fill="#c9b400" stroke="#111110" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M410 77 L470 111 M470 77 L410 111" stroke="#111110" stroke-width="1.2" opacity=".35"/>
+        <text x="440" y="44" font-family="Hanken Grotesk, sans-serif" font-size="15" font-weight="700" fill="#111110" text-anchor="middle">3D</text>
+      </g>
+
+      <!-- database -->
+      <ellipse cx="440" cy="438" rx="70" ry="16" fill="#111110" opacity=".16"/>
+      <g>
+        <path d="M384 312 L384 420 A56 18 0 0 0 496 420 L496 312" fill="#3a3a35" stroke="#111110" stroke-width="3"/>
+        <path d="M384 348 A56 18 0 0 0 496 348 M384 384 A56 18 0 0 0 496 384" fill="none" stroke="#111110" stroke-width="3"/>
+        <path d="M384 312 L384 420 A56 18 0 0 0 420 436 L420 330 A56 18 0 0 1 384 312 Z" fill="#55554f"/>
+        <ellipse cx="440" cy="312" rx="56" ry="18" fill="#d8d8d4" stroke="#111110" stroke-width="3"/>
+        <circle cx="474" cy="362" r="4" fill="#ffe600"/><circle cx="474" cy="398" r="4" fill="#ffe600"/>
+        <rect x="384" y="312" width="112" height="120" fill="url(#gS)" opacity=".25"/>
+        <text x="440" y="470" font-family="Hanken Grotesk, sans-serif" font-size="15" font-weight="700" fill="#111110" text-anchor="middle">datos</text>
+      </g>
+
+      <!-- AI spark -->
+      <g transform="translate(316 228)">
+        <circle r="26" fill="#111110"/>
+        <path d="M0 -15 C2 -4 4 -2 15 0 C4 2 2 4 0 15 C-2 4 -4 2 -15 0 C-4 -2 -2 -4 0 -15 Z" fill="#ffe600"/>
+      </g>
+      <text x="316" y="278" font-family="Hanken Grotesk, sans-serif" font-size="15" font-weight="700" fill="#111110" text-anchor="middle">IA</text>
+    </svg>
+  </div>
+</div></header>
+
+<section class="strip"><div class="band"><div class="in">
+  <div><strong>Front</strong><span>Diseño y desarrollo web</span></div>
+  <div><strong>3D</strong><span>Escenas y juegos en el navegador</span></div>
+  <div><strong>Back</strong><span>APIs, bases de datos, integraciones</span></div>
+  <div><strong>IA</strong><span>Agentes, automatización y contenido</span></div>
+</div></div></section>
+
+<section id="servicios" class="band"><div class="in">
+  <div class="head">
+    <h2>Qué puedo hacer por vos</h2>
+    <p class="lede">Si se puede construir en la web, lo puedo construir. Estas son las áreas donde más pido.</p>
+  </div>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section id="proyectos" class="band proj"><div class="in">
+  <div class="head">
+    <h2>Proyectos con demo</h2>
+    <p class="lede">Cada proyecto muestra una habilidad distinta. Todos se pueden abrir y usar.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band"><div class="in ai">
+  <div>
+    <h2>Por qué con IA</h2>
+    <p class="lede" style="margin-top:18px">Uso IA como un equipo extra: investigo, prototipo y pruebo en paralelo. Vos recibís más iteraciones en el mismo tiempo, y cada decisión de diseño y código la reviso yo.</p>
+  </div>
+  <div>
+    <div class="flow" id="flow"></div>
+    <p class="note">Esquema ilustrativo de cómo se reparte el trabajo en un proyecto típico, no una medición.</p>
+  </div>
+</div></section>
+
+<section id="proceso" class="band" style="background:var(--con2)"><div class="in">
+  <div class="head"><h2>Cómo trabajo</h2><p class="lede">Pasos cortos, entregas visibles y comunicación directa.</p></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="contacto" class="band contact"><div class="in">
+  <h2>¿Tenés una idea? Contame y la armamos.</h2>
+  <p class="lede" style="margin-top:18px">Respondo por cualquiera de estos canales. Contame qué necesitás y te digo cómo lo haría.</p>
+  <div class="ch">
+    <a href="mailto:matiasaboudara@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#ffe600" stroke-width="2"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>
+      <div><span>Email</span><br><b>matiasaboudara@gmail.com</b></div>
+    </a>
+    <a href="https://www.linkedin.com/in/mat%C3%ADas-aboudara/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="#ffe600"><path d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 110 4 2 2 0 010-4zM10 9h3.3v1.6h.05c.46-.87 1.6-1.8 3.3-1.8 3.5 0 4.15 2.3 4.15 5.3V20h-3.5v-5.2c0-1.25 0-2.85-1.75-2.85S13.5 13.3 13.5 14.7V20H10z"/></svg>
+      <div><span>LinkedIn</span><br><b>/in/matías-aboudara</b></div>
+    </a>
+    <a href="https://wa.me/5491136918797" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#ffe600" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4-1.1z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z" fill="#ffe600" stroke="none"/></svg>
+      <div><span>WhatsApp</span><br><b>+54 9 11 3691 8797</b></div>
+    </a>
+  </div>
+  <div class="copy">
+    <button class="btn" id="cbtn" type="button">Copiar email</button>
+    <span id="cmsg" role="status"></span>
+  </div>
+</div></section>
+
+<footer><div class="band"><div class="in">
+  <span>© <span id="yr">2026</span> Matías Aboudara · Desarrollo freelance</span>
+  <span>Hecho con código e IA, de punta a punta.</span>
+</div></div></footer>
+
+<script>
+{
+const svc=[
+ {t:'Páginas y productos web',d:'Landings, sitios institucionales, e‑commerce y apps web con diseño propio, rápidas y fáciles de editar.',k:['Diseño UI','Responsive','SEO','CMS'],i:'<rect x="4" y="8" width="44" height="36" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="8" width="44" height="8" fill="currentColor"/><rect x="10" y="22" width="18" height="5" fill="#ffe600"/><rect x="10" y="31" width="26" height="3" fill="currentColor"/><rect x="10" y="37" width="20" height="3" fill="currentColor"/>'},
+ {t:'3D e interactivos',d:'Escenas 3D, configuradores de producto, juegos simples y experiencias que se recuerdan.',k:['Three.js','WebGL','Animación','Juegos'],i:'<path d="M26 4l20 11v22L26 48 6 37V15z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M6 15l20 11 20-11M26 26v22" stroke="currentColor" stroke-width="3" fill="none"/><path d="M26 26L46 15v22L26 48z" fill="#ffe600"/>'},
+ {t:'Backend y datos',d:'APIs, bases de datos, paneles de control, integraciones con pagos, CRMs y lo que ya uses.',k:['APIs','SQL','Dashboards','Integraciones'],i:'<ellipse cx="26" cy="11" rx="18" ry="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 11v30c0 3.3 8 6 18 6s18-2.7 18-6V11M8 21c0 3.3 8 6 18 6s18-2.7 18-6M8 31c0 3.3 8 6 18 6s18-2.7 18-6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="37" cy="40" r="3" fill="#ffe600"/>'},
+ {t:'Automatización con IA',d:'Asistentes, flujos que ahorran horas, generación de contenido y procesos conectados con modelos de IA.',k:['Agentes','Chatbots','Flujos','Prompts'],i:'<circle cx="26" cy="26" r="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 10c1.5 9 3 10.5 12 12-9 1.5-10.5 3-12 12-1.5-9-3-10.5-12-12 9-1.5 10.5-3 12-12z" fill="#ffe600" stroke="currentColor" stroke-width="2"/>'}
+];
+document.getElementById('svc').innerHTML=svc.map(s=>`<article><svg viewBox="0 0 52 52" aria-hidden="true">${s.i}</svg><h3>${s.t}</h3><p>${s.d}</p><ul>${s.k.map(k=>`<li>${k}</li>`).join('')}</ul></article>`).join('');
+
+/* Proyectos: completar "demo" y "code" con los links cuando estén publicados */
+const proj=[
+ {t:'Línea IA',k:'Portal de noticias y guía de herramientas',c:'#111110',
+  d:'Qué IA usar para cada tarea, cadenas de producción completas y novedades diarias, ordenado por colores e íconos.',
+  s:['Contenido editorial','UX de información','Actualización semanal'],
+  m:['Mapa de herramientas por tarea: imagen, código, video, voz','Cadenas de producción paso a paso, por ejemplo crear un juego','Noticias del día con fecha de actualización visible'],
+  demo:'https://claude.ai/artifact/TUvRNtp5aGkj2RVqwyismb',code:'',pic:'radar'},
+ {t:'Mareas de luz',k:'Juego 3D en el navegador',c:'#ffe600',
+  d:'Manejás un barquito al atardecer, juntás faroles flotantes y los llevás al faro antes de que caiga la noche.',
+  s:['Three.js','WebGL','Game design','Web Audio'],
+  m:['Mundo 3D, música y sonido generados 100% por código','Controles de teclado y táctiles, corre en el celular','Ciclo de atardecer a noche como reloj del juego'],
+  demo:'https://claude.ai/artifact/3rFTiRP3BQWhbHtXRL3pQb',code:'',pic:'game'},
+ {t:'Despacho',k:'Backend, API y dashboard',c:'#d8d8d4',
+  d:'Un sistema de punta a punta: base de datos, API documentada y un panel para ver y operar la información.',
+  s:['API REST','Base de datos','Dashboard'],
+  m:['Modelo de datos y API con endpoints documentados','Panel con filtros, gráficos y exportación','Pensado para escalar y conectarse a otros sistemas'],
+  demo:'https://claude.ai/artifact/7Gaezk4dsBqp5NibH6QBmL',code:'',pic:'data'}
+];
+const pics={
+ radar:`<svg viewBox="0 0 320 200" aria-hidden="true"><g transform="translate(160 108)"><circle r="78" fill="none" stroke="#3a3a35" stroke-width="2"/><circle r="52" fill="none" stroke="#3a3a35" stroke-width="2"/><circle r="26" fill="none" stroke="#3a3a35" stroke-width="2"/><path d="M0 0 L78 0 A78 78 0 0 0 39 -67.5 Z" fill="#ffe600" opacity=".9"/><circle cx="30" cy="-40" r="7" fill="#ff4a1c"/><circle cx="-46" cy="20" r="7" fill="#4aa8ff"/><circle cx="-18" cy="-58" r="7" fill="#21c07a"/><circle cx="48" cy="34" r="7" fill="#b98cff"/><circle r="5" fill="#fff"/></g><rect x="16" y="16" width="70" height="20" fill="#ffe600"/><text x="51" y="30" font-family="Hanken Grotesk,sans-serif" font-size="12" font-weight="700" fill="#111110" text-anchor="middle">HOY</text></svg>`,
+ game:`<svg viewBox="0 0 320 200" aria-hidden="true"><path d="M0 150 L160 96 L320 150 L320 200 L0 200 Z" fill="#c9b400"/><path d="M40 150 L160 110 L280 150 L160 190 Z" fill="#fff59a" stroke="#111110" stroke-width="2.5"/><path d="M100 150 L160 130 L220 150 L160 170 Z" fill="none" stroke="#111110" stroke-width="1.5" opacity=".4"/><g transform="translate(160 118)"><ellipse cy="34" rx="24" ry="7" fill="#111110" opacity=".25"/><path d="M0 -22 L20 -11 L0 0 L-20 -11 Z" fill="#fff"/><path d="M-20 -11 L0 0 L0 24 L-20 13 Z" fill="#d8d8d4" stroke="#111110" stroke-width="2"/><path d="M20 -11 L0 0 L0 24 L20 13 Z" fill="#55554f" stroke="#111110" stroke-width="2"/><path d="M0 -22 L20 -11 L0 0 L-20 -11 Z" fill="none" stroke="#111110" stroke-width="2"/></g><g fill="#111110"><path d="M76 136 L86 131 L96 136 L86 141 Z"/><path d="M232 134 L242 129 L252 134 L242 139 Z"/></g><circle cx="258" cy="46" r="20" fill="#fff"/></svg>`,
+ data:`<svg viewBox="0 0 320 200" aria-hidden="true"><rect x="28" y="28" width="264" height="148" fill="#fff" stroke="#111110" stroke-width="2.5"/><rect x="28" y="28" width="264" height="22" fill="#111110"/><rect x="44" y="64" width="70" height="34" fill="#ececea"/><rect x="124" y="64" width="70" height="34" fill="#ececea"/><rect x="204" y="64" width="72" height="34" fill="#ffe600"/><g fill="#111110"><rect x="50" y="146" width="14" height="18"/><rect x="72" y="132" width="14" height="32"/><rect x="94" y="120" width="14" height="44"/><rect x="116" y="138" width="14" height="26"/><rect x="138" y="112" width="14" height="52"/></g><path d="M172 150 L200 128 L224 138 L252 112 L276 118" fill="none" stroke="#ff4a1c" stroke-width="3"/><g fill="#b5b4ad"><rect x="50" y="74" width="40" height="5"/><rect x="130" y="74" width="40" height="5"/></g><rect x="210" y="74" width="40" height="5" fill="#111110"/></svg>`
+};
+const arrow='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+document.getElementById('grid').innerHTML=proj.map(p=>`<article class="card"><div class="pic" style="--c:${p.c}">${pics[p.pic]}</div><div class="body"><span class="kind">${p.k}</span><h3>${p.t}</h3><p>${p.d}</p><details><summary>Qué incluye</summary><ul>${p.m.map(x=>`<li>${x}</li>`).join('')}</ul></details><div class="stack">${p.s.map(x=>`<span>${x}</span>`).join('')}</div><div class="go">${p.demo?`<a class="btn y" href="${p.demo}" target="_blank" rel="noopener">Abrir demo ${arrow}</a>`:`<span class="soon"><i></i>Demo en camino</span>`}${p.code?`<a class="btn" href="${p.code}" target="_blank" rel="noopener">Código</a>`:''}</div></div></article>`).join('');
+
+const flow=[['Investigar',70,'IA + revisión'],['Prototipar',85,'IA + diseño propio'],['Construir',60,'código revisado'],['Probar',75,'tests automáticos'],['Decidir',25,'siempre yo',1]];
+document.getElementById('flow').innerHTML=flow.map(f=>`<div><span>${f[0]}</span><div class="bar"><i class="${f[3]?'y':''}" style="width:${f[1]}%">${f[2]}</i></div></div>`).join('');
+
+const steps=[['Charla','Me contás la idea y el objetivo. Te propongo alcance, tiempos y precio.','Sin costo'],['Prototipo','Ves una primera versión navegable antes de invertir de más.','Primeros días'],['Construcción','Desarrollo con entregas visibles y feedback continuo.','Por etapas'],['Entrega','Publico, documento y te dejo todo listo para usar y crecer.','Con soporte']];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div><b>${s[0]}</b><p>${s[1]}</p><small>${s[2]}</small></div>`).join('');
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+const cb=document.getElementById('cbtn'),cm=document.getElementById('cmsg');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('matiasaboudara@gmail.com');cm.textContent='Email copiado.'}catch(e){cm.textContent='matiasaboudara@gmail.com'}});
+}
+</script>
+</body>
+</html>
